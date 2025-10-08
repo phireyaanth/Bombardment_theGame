@@ -3,7 +3,6 @@
 #include "Components/StaticMeshComponent.h"
 #include "Engine/DataTable.h"
 
-// adjust include path to where your struct file actually is:
 #include "Data/ItemDataStructs.h"
 #include "BombBardCharacter.h"
 
@@ -28,7 +27,6 @@ void APickupActor::BeginPlay()
     Super::BeginPlay();
     Sphere->OnComponentBeginOverlap.AddDynamic(this, &APickupActor::OnSphereOverlap);
 
-    // Optional: set mesh from data table row
     if (ItemTable && RowID != NAME_None)
     {
         if (const FItemData* Row = ItemTable->FindRow<FItemData>(RowID, TEXT("Pickup Init")))
