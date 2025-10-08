@@ -6,6 +6,9 @@
 #include "Blueprint/UserWidget.h"
 #include "BombBardPlayerHUD.generated.h"
 
+class UTextBlock;
+
+
 UCLASS(Abstract)
 class BOMBBARD_API UBombBardPlayerHUD : public UUserWidget
 {
@@ -30,5 +33,8 @@ public:
 
     UPROPERTY(EditAnywhere, meta = (BindWidget))
     class UProgressBar* KillsBar;
+
+    UPROPERTY(meta = (BindWidget)) UTextBlock* TargetsLeftText = nullptr;
+
 
 };

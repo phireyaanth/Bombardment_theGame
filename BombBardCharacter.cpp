@@ -11,7 +11,10 @@
 #include "BombBard.h"
 #include "BallProjectile.h"
 #include "GameFramework/ProjectileMovementComponent.h"
-#include "BombBardPlayerHUD.h"   // <-- include the HUD header here
+#include "BombBardPlayerHUD.h"   
+#include "Kismet/GameplayStatics.h"
+#include "Blueprint/UserWidget.h"
+#include "GameFramework/PlayerController.h"
 
 
 ABombBardCharacter::ABombBardCharacter()
@@ -152,23 +155,26 @@ void ABombBardCharacter::BeginPlay()
 			if (PlayerHUD)
 			{
 				PlayerHUD->AddToViewport();
-				PlayerHUD->SetHealth(Health, MaxHealth);
-				PlayerHUD->SetBall(Balls, MaxBalls);
-				PlayerHUD->SetKills(Kills, MaxKills);
+				UpdateHUD(/*bRefreshTargets=*/true);
+
 			}
 		}
 	}
 }
 
-void ABombBardCharacter::UpdateHUD()
+void ABombBardCharacter::UpdateHUD(bool bRefreshTargets /*=false*/)
 {
-	if (PlayerHUD)
+	if (!PlayerHUD) return;
+
+	PlayerHUD->SetHealth(Health, MaxHealth);
+	PlayerHUD->SetBall(Balls, MaxBalls);
+
+	if (bRefreshTargets)
 	{
-		PlayerHUD->SetHealth(Health, MaxHealth);
-		PlayerHUD->SetBall(Balls, MaxBalls);
-		PlayerHUD->SetKills(Kills, MaxKills);
+		PlayerHUD->SetKills(Kills, MaxKills); // this draws "Targets Left"
 	}
 }
+
 
 void ABombBardCharacter::AddBalls(float Amount)
 {
@@ -222,6 +228,37 @@ void ABombBardCharacter::ThrowBall()
 void ABombBardCharacter::AddKill(int32 Amount)
 {
 	Kills = FMath::Clamp(Kills + Amount, 0, MaxKills);
-	UpdateHUD();
+	UpdateHUD(/*bRefreshTargets=*/true);
+
+	if (PlayerHUD)
+	{
+		PlayerHUD->SetKills(Kills, MaxKills);   // <-- use this
+	}
+	if (Kills >= MaxKills)
+	{
+		ShowWinScreen();
+	}
 }
+
+void ABombBardCharacter::ShowWinScreen()
+{
+	if (WinScreen || !WinScreenClass) return;
+
+	if (APlayerController* PC = Cast<APlayerController>(GetController()))
+	{
+		WinScreen = CreateWidget<UUserWidget>(PC, WinScreenClass);
+		if (WinScreen)
+		{
+			WinScreen->AddToViewport(100);                  // on top
+			UGameplayStatics::SetGamePaused(GetWorld(), true);
+
+			PC->bShowMouseCursor = true;
+			FInputModeUIOnly Mode;
+			Mode.SetWidgetToFocus(WinScreen->TakeWidget());
+			PC->SetInputMode(Mode);
+		}
+	}
+}
+
+
 

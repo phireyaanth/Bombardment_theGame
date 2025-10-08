@@ -6,6 +6,7 @@
 #include "GameFramework/Character.h"
 #include "Logging/LogMacros.h"
 #include "Data/ItemDataStructs.h"
+#include "Blueprint/UserWidget.h" 
 #include "BombBardCharacter.generated.h"
 
 class UInputComponent;
@@ -72,6 +73,7 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Stats")
 	int32 MaxKills = 8;
 
+
 	// HUD class to spawn (set this in the editor to your WBP subclass)
 	UPROPERTY(EditAnywhere, Category = "UI")
 	TSubclassOf<UBombBardPlayerHUD> PlayerHUDClass;
@@ -117,9 +119,18 @@ protected:
 
 	/** Set up input action bindings */
 	virtual void SetupPlayerInputComponent(UInputComponent* InputComponent) override;
+
+	UPROPERTY(EditAnywhere, Category = "UI")
+	TSubclassOf<UUserWidget> WinScreenClass;
+
+	UPROPERTY()
+	UUserWidget* WinScreen = nullptr;
 	
 
 public:
+
+	UFUNCTION(BlueprintCallable, Category = "UI")
+	void ShowWinScreen();
 
 	/** Returns the first person mesh **/
 	USkeletalMeshComponent* GetFirstPersonMesh() const { return FirstPersonMesh; }
@@ -132,7 +143,8 @@ public:
 	float GetHealth() const { return Health; }
 
 	// Quickly refresh the HUD after stat changes
-	void UpdateHUD();
+	void UpdateHUD(bool bRefreshTargets = false);
+
 
 	// --- Balls ---
 	UFUNCTION(BlueprintCallable, Category = "Stats")
