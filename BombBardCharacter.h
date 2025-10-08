@@ -66,6 +66,12 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Stats")
 	float MaxBalls = 10;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Stats")
+	int32 Kills = 0;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Stats")
+	int32 MaxKills = 8;
+
 	// HUD class to spawn (set this in the editor to your WBP subclass)
 	UPROPERTY(EditAnywhere, Category = "UI")
 	TSubclassOf<UBombBardPlayerHUD> PlayerHUDClass;
@@ -147,6 +153,16 @@ public:
 
 	UFUNCTION(BlueprintCallable, Category = "Stats")
 	void Heal(float Amount);
+
+	//kills
+	UFUNCTION(BlueprintCallable, Category = "Stats")
+	int32 GetKills() const { return Kills; }
+
+	UFUNCTION(BlueprintCallable, Category = "Stats")
+	int32 GetMaxKills() const { return MaxKills; }
+
+	UFUNCTION(BlueprintCallable, Category = "Stats")
+	void AddKill(int32 Amount = 1);
 
 	// Throwing
 	UPROPERTY(EditAnywhere, Category = "Throw")

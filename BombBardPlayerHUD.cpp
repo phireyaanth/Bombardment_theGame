@@ -13,3 +13,11 @@ void UBombBardPlayerHUD::SetBall(float CurrBalls, float MaxBall) {
 		BallBar->SetPercent(CurrBalls / MaxBall);
 	}
 }
+
+void UBombBardPlayerHUD::SetKills(int32 CurrentKills, int32 MaxKills)
+{
+	if (KillsBar && MaxKills > 0)
+	{
+		KillsBar->SetPercent(float(CurrentKills) / float(MaxKills));
+	}
+}

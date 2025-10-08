@@ -154,6 +154,7 @@ void ABombBardCharacter::BeginPlay()
 				PlayerHUD->AddToViewport();
 				PlayerHUD->SetHealth(Health, MaxHealth);
 				PlayerHUD->SetBall(Balls, MaxBalls);
+				PlayerHUD->SetKills(Kills, MaxKills);
 			}
 		}
 	}
@@ -165,6 +166,7 @@ void ABombBardCharacter::UpdateHUD()
 	{
 		PlayerHUD->SetHealth(Health, MaxHealth);
 		PlayerHUD->SetBall(Balls, MaxBalls);
+		PlayerHUD->SetKills(Kills, MaxKills);
 	}
 }
 
@@ -215,5 +217,11 @@ void ABombBardCharacter::ThrowBall()
 
 		AddBalls(-1.f);      // you already wrote this; updates HUD too
 	}
+}
+
+void ABombBardCharacter::AddKill(int32 Amount)
+{
+	Kills = FMath::Clamp(Kills + Amount, 0, MaxKills);
+	UpdateHUD();
 }
 

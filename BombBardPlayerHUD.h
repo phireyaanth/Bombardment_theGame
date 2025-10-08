@@ -25,4 +25,10 @@ public:
     /** Widget to use to display current balls. */
     UPROPERTY(EditAnywhere, meta = (BindWidget))
     class UProgressBar* BallBar;
+
+    void SetKills(int32 CurrentKills, int32 MaxKills);
+
+    UPROPERTY(EditAnywhere, meta = (BindWidget))
+    class UProgressBar* KillsBar;
+
 };
